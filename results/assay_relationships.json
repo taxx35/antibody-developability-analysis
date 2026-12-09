@@ -1,0 +1,397 @@
+{
+ "n_2017": 137,
+ "assays_2017": [
+  "2017_HIC",
+  "2017_ACSINS",
+  "2017_CSIBLI",
+  "2017_SAS",
+  "2017_SGACSINS",
+  "2017_HEK",
+  "2017_BVP",
+  "2017_CIC",
+  "2017_ELISA",
+  "2017_PSR",
+  "2017_SMAC",
+  "2017_Tm"
+ ],
+ "corr_pairs_top": [
+  {
+   "a": "2017_BVP",
+   "b": "2017_ELISA",
+   "rho": 0.858,
+   "lo": 0.786,
+   "hi": 0.904
+  },
+  {
+   "a": "2017_HIC",
+   "b": "2017_SMAC",
+   "rho": 0.855,
+   "lo": 0.792,
+   "hi": 0.902
+  },
+  {
+   "a": "2017_ACSINS",
+   "b": "2017_CIC",
+   "rho": 0.791,
+   "lo": 0.706,
+   "hi": 0.85
+  },
+  {
+   "a": "2017_ACSINS",
+   "b": "2017_CSIBLI",
+   "rho": 0.77,
+   "lo": 0.679,
+   "hi": 0.833
+  },
+  {
+   "a": "2017_SGACSINS",
+   "b": "2017_CIC",
+   "rho": 0.671,
+   "lo": 0.563,
+   "hi": 0.746
+  },
+  {
+   "a": "2017_HIC",
+   "b": "2017_SGACSINS",
+   "rho": 0.657,
+   "lo": 0.524,
+   "hi": 0.775
+  },
+  {
+   "a": "2017_ACSINS",
+   "b": "2017_PSR",
+   "rho": 0.646,
+   "lo": 0.522,
+   "hi": 0.745
+  },
+  {
+   "a": "2017_ELISA",
+   "b": "2017_PSR",
+   "rho": 0.612,
+   "lo": 0.491,
+   "hi": 0.716
+  },
+  {
+   "a": "2017_ACSINS",
+   "b": "2017_SGACSINS",
+   "rho": 0.603,
+   "lo": 0.457,
+   "hi": 0.719
+  },
+  {
+   "a": "2017_CSIBLI",
+   "b": "2017_CIC",
+   "rho": 0.594,
+   "lo": 0.476,
+   "hi": 0.696
+  }
+ ],
+ "corr_pairs_bottom": [
+  {
+   "a": "2017_HIC",
+   "b": "2017_HEK",
+   "rho": -0.013,
+   "lo": -0.187,
+   "hi": 0.146
+  },
+  {
+   "a": "2017_BVP",
+   "b": "2017_SMAC",
+   "rho": -0.055,
+   "lo": -0.22,
+   "hi": 0.106
+  },
+  {
+   "a": "2017_HIC",
+   "b": "2017_ELISA",
+   "rho": -0.067,
+   "lo": -0.229,
+   "hi": 0.097
+  },
+  {
+   "a": "2017_HEK",
+   "b": "2017_SMAC",
+   "rho": -0.074,
+   "lo": -0.241,
+   "hi": 0.079
+  },
+  {
+   "a": "2017_ELISA",
+   "b": "2017_SMAC",
+   "rho": -0.121,
+   "lo": -0.292,
+   "hi": 0.042
+  }
+ ],
+ "median_abs_rho": 0.15547970619120172,
+ "n_pairs_ci_excludes_zero": 31,
+ "n_pairs": 66,
+ "clusters_cut_1_minus_abs_rho_0.5": {
+  "1": [
+   "2017_HEK"
+  ],
+  "2": [
+   "2017_Tm"
+  ],
+  "3": [
+   "2017_HIC",
+   "2017_SGACSINS",
+   "2017_SMAC"
+  ],
+  "4": [
+   "2017_BVP",
+   "2017_ELISA"
+  ],
+  "5": [
+   "2017_ACSINS",
+   "2017_CSIBLI",
+   "2017_CIC",
+   "2017_PSR"
+  ],
+  "6": [
+   "2017_SAS"
+  ]
+ },
+ "cocluster_prob_ge_0.9": [
+  [
+   "2017_HIC",
+   "2017_SMAC",
+   1.0
+  ],
+  [
+   "2017_ACSINS",
+   "2017_CSIBLI",
+   0.962
+  ],
+  [
+   "2017_ACSINS",
+   "2017_CIC",
+   0.927
+  ],
+  [
+   "2017_BVP",
+   "2017_ELISA",
+   1.0
+  ]
+ ],
+ "pca": {
+  "variance_share": [
+   0.372,
+   0.205,
+   0.113,
+   0.093,
+   0.061
+  ],
+  "pc1_ci": [
+   0.328,
+   0.43
+  ],
+  "participation_ratio": 4.76,
+  "participation_ratio_ci": [
+   4.06,
+   5.22
+  ],
+  "pc1_loadings": {
+   "2017_HIC": 0.197,
+   "2017_ACSINS": 0.405,
+   "2017_CSIBLI": 0.365,
+   "2017_SAS": 0.159,
+   "2017_SGACSINS": 0.326,
+   "2017_HEK": 0.089,
+   "2017_BVP": 0.316,
+   "2017_CIC": 0.405,
+   "2017_ELISA": 0.306,
+   "2017_PSR": 0.361,
+   "2017_SMAC": 0.169,
+   "2017_Tm": 0.088
+  },
+  "pc2_loadings": {
+   "2017_HIC": -0.507,
+   "2017_ACSINS": 0.021,
+   "2017_CSIBLI": 0.168,
+   "2017_SAS": 0.108,
+   "2017_SGACSINS": -0.341,
+   "2017_HEK": 0.102,
+   "2017_BVP": 0.326,
+   "2017_CIC": -0.176,
+   "2017_ELISA": 0.362,
+   "2017_PSR": 0.18,
+   "2017_SMAC": -0.524,
+   "2017_Tm": -0.037
+  }
+ },
+ "cv_r2_rank_from_other_2017_assays": {
+  "2017_HIC": 0.768,
+  "2017_ACSINS": 0.788,
+  "2017_CSIBLI": 0.592,
+  "2017_SAS": 0.006,
+  "2017_SGACSINS": 0.625,
+  "2017_HEK": -0.006,
+  "2017_BVP": 0.724,
+  "2017_CIC": 0.754,
+  "2017_ELISA": 0.722,
+  "2017_PSR": 0.523,
+  "2017_SMAC": 0.755,
+  "2017_Tm": -0.012
+ },
+ "n_shared_2017_2023": 131,
+ "best_2017_partner_for_each_2023_assay": [
+  {
+   "a2023": "2023_DNP",
+   "a2017": "2017_ELISA",
+   "n": 111,
+   "rho": 0.556
+  },
+  {
+   "a2023": "2023_FA2",
+   "a2017": "2017_PSR",
+   "n": 112,
+   "rho": 0.505
+  },
+  {
+   "a2023": "2023_FcRn",
+   "a2017": "2017_CIC",
+   "n": 130,
+   "rho": 0.864
+  },
+  {
+   "a2023": "2023_FeC3",
+   "a2017": "2017_CSIBLI",
+   "n": 114,
+   "rho": -0.286
+  },
+  {
+   "a2023": "2023_FeFVIII",
+   "a2017": "2017_CSIBLI",
+   "n": 114,
+   "rho": -0.215
+  },
+  {
+   "a2023": "2023_FeLysM",
+   "a2017": "2017_SGACSINS",
+   "n": 114,
+   "rho": -0.181
+  },
+  {
+   "a2023": "2023_HEP",
+   "a2017": "2017_ACSINS",
+   "n": 128,
+   "rho": 0.483
+  },
+  {
+   "a2023": "2023_Heme",
+   "a2017": "2017_ACSINS",
+   "n": 112,
+   "rho": 0.69
+  },
+  {
+   "a2023": "2023_HemeC3",
+   "a2017": "2017_SMAC",
+   "n": 112,
+   "rho": 0.354
+  },
+  {
+   "a2023": "2023_HemeFVIII",
+   "a2017": "2017_CIC",
+   "n": 112,
+   "rho": 0.498
+  },
+  {
+   "a2023": "2023_HemeLysM",
+   "a2017": "2017_CIC",
+   "n": 112,
+   "rho": 0.494
+  }
+ ],
+ "within_2023_median_rho": 0.235,
+ "within_2023_min_rho": -0.171,
+ "flag_agreement": {
+  "0.1": {
+   "flags_per_assay": [
+    15,
+    15,
+    14,
+    14,
+    21,
+    14,
+    14,
+    15,
+    14,
+    14,
+    14,
+    14
+   ],
+   "mean_pairwise_jaccard": 0.152,
+   "null_mean_pairwise_jaccard": 0.059,
+   "n_flagged_by_any": 62,
+   "n_flagged_by_ge2": 49,
+   "n_flagged_by_ge4": 18,
+   "null_ge2_mean": 51.9,
+   "null_any_mean": 102.5,
+   "max_flags_one_antibody": 7
+  },
+  "0.2": {
+   "flags_per_assay": [
+    28,
+    28,
+    28,
+    38,
+    28,
+    28,
+    28,
+    32,
+    28,
+    28,
+    29,
+    31
+   ],
+   "mean_pairwise_jaccard": 0.245,
+   "null_mean_pairwise_jaccard": 0.122,
+   "n_flagged_by_any": 99,
+   "n_flagged_by_ge2": 75,
+   "n_flagged_by_ge4": 43,
+   "null_ge2_mean": 104.9,
+   "null_any_mean": 129.5,
+   "max_flags_one_antibody": 10
+  },
+  "0.3": {
+   "flags_per_assay": [
+    41,
+    41,
+    49,
+    52,
+    46,
+    41,
+    41,
+    44,
+    41,
+    41,
+    41,
+    43
+   ],
+   "mean_pairwise_jaccard": 0.32,
+   "null_mean_pairwise_jaccard": 0.189,
+   "n_flagged_by_any": 120,
+   "n_flagged_by_ge2": 97,
+   "n_flagged_by_ge4": 62,
+   "null_ge2_mean": 127.8,
+   "null_any_mean": 135.6,
+   "max_flags_one_antibody": 11
+  }
+ },
+ "auc_assay_value_for_flagged_by_ge3_other_assays_worst10pct": {
+  "2017_HIC": 0.577,
+  "2017_ACSINS": 0.784,
+  "2017_CSIBLI": 0.761,
+  "2017_SAS": 0.678,
+  "2017_SGACSINS": 0.758,
+  "2017_HEK": 0.632,
+  "2017_BVP": 0.713,
+  "2017_CIC": 0.759,
+  "2017_ELISA": 0.705,
+  "2017_PSR": 0.692,
+  "2017_SMAC": 0.531,
+  "2017_Tm": 0.591
+ },
+ "n_positive_for_that_auc": 29
+}
