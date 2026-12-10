@@ -1,10 +1,9 @@
-# Data licences and redistribution
+# Data licensing and availability
 
-| Material | Evidence | Repository contents |
+| Material | Licence information | Available here |
 |---|---|---|
-| Jain 2017 original paper and supplements | PNAS historical open-access availability; no authenticated unrestricted CC BY grant. FLAb licence field blank. | Source links and hashes, no workbook or complete per-antibody table. |
-| Jain 2023 and 2024 articles | Article-level CC BY-NC 4.0; FLAb lists noncommercial terms. No independently licensed Figshare file was authenticated. The 2023 paper compiles measurements across sources. | No original sheets, sequence/measurement rows, or extracted numbered chains. Acquisition from source after review of terms. |
-| Derived aggregate assay correlations, model metrics, contrasts, and plots | Independently computed statistics, not copies of entire datasets. The CC FAQ distinguishes facts, copyright and possible database protection; source-specific terms still matter. | Aggregate statistics and original plots with attribution. All four figures aggregate over assays, not individual antibodies. |
-| Original code, tests | Original implementations use separately licensed dependencies. | [MIT](LICENSE) for original code and associated documentation only. |
+| Jain 2017 paper and supplements | PNAS historical open-access availability; FLAb lists no explicit licence for the dataset. | Citation, source links, aggregate results |
+| Jain 2023 and 2024 articles | CC BY-NC 4.0 at article level; FLAb lists non-commercial terms. Separately licensed supplementary deposits were not authenticated. | Citation, source links, aggregate results |
+| Original analysis and documentation | [MIT](LICENSE) | Code, tests, statistics and figures |
 
-[Creative Commons FAQ](https://creativecommons.org/faq/) explains rights in databases and noncommercial licensing. This register is a practical release decision, not a legal conclusion. Data availability does not grant reuse or republication rights. The repository excludes raw data, sequences, row-level data and numbering outputs. The source manifest records expected bytes without embedding them.
+Antibody sequences, individual measurements and numbered-chain tables are acquired or generated locally. Consult the source-specific terms before redistributing them. [DATA_SOURCES.md](DATA_SOURCES.md) lists the pinned sources; [Creative Commons FAQ](https://creativecommons.org/faq/) summarises database and non-commercial licence conditions.

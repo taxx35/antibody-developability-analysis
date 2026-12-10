@@ -7,30 +7,32 @@ are not controlled, so these are tests of whether sequence-descriptor relationsh
 All fitting uses the training study only; the test study is never used for feature choice or hyper-parameters.
 Writes results/cross_study.csv and results/cross_study_shift.csv.
 """
+
 import os
 import sys
-import warnings
 
 import numpy as np
 import pandas as pd
-from scipy import stats
 
-warnings.filterwarnings("ignore")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dev_common as C
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import RidgeCV
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
-PAIRS = [("2017_HIC", "2024_HIC"), ("2017_ACSINS", "2024_ACSINS"), ("2017_CIC", "2024_CIC"), ("2017_PSR", "2024_PSR"),
-         ("2017_Tm", "2024_Tm"), ("2023_HEP", "2024_HEP")]
+PAIRS = [
+    ("2017_HIC", "2024_HIC"),
+    ("2017_ACSINS", "2024_ACSINS"),
+    ("2017_CIC", "2024_CIC"),
+    ("2017_PSR", "2024_PSR"),
+    ("2017_Tm", "2024_Tm"),
+    ("2023_HEP", "2024_HEP"),
+]
 w = {c: C.load_wide(c) for c in ("2017", "2023", "2024")}
 num = C.numbered()
 F = {c: C.feature_table(w[c], num)[C.FEATURES] for c in w}
 # no sequence shared between training and test studies (checked, not assumed)
 for c in ("2017", "2023"):
-    assert not (set(w[c].heavy) & set(w["2024"].heavy)) and not (set(w[c].light) & set(w["2024"].light)), "sequence overlap"
+    assert not (set(w[c].heavy) & set(w["2024"].heavy)) and not (
+        set(w[c].light) & set(w["2024"].light)
+    ), "sequence overlap"
 print("heavy/light chains shared between 2024 and 2017/2023: 0")
 
 
@@ -56,15 +58,36 @@ for src, dst in PAIRS:
                 te = folds == f
                 o[te] = predict(m, Xte[~te], yte[~te], Xte[te], n_trees=300)
             cv.append(C.spearman(o, yte))
-        rows.append(dict(train=src, test=dst, model=m, n_train=len(ytr), n_test=n, rho_transfer=C.spearman(p, yte), ci_lo=lo, ci_hi=hi,
-                         rho_within_test_cv=float(np.mean(cv)), single_best_feature=C.FEATURES[chosen] if m == "single_best" else ""))
+        rows.append(
+            dict(
+                train=src,
+                test=dst,
+                model=m,
+                n_train=len(ytr),
+                n_test=n,
+                rho_transfer=C.spearman(p, yte),
+                ci_lo=lo,
+                ci_hi=hi,
+                rho_within_test_cv=float(np.mean(cv)),
+                single_best_feature=C.FEATURES[chosen] if m == "single_best" else "",
+            )
+        )
 res = pd.DataFrame(rows)
 res.to_csv(os.path.join(C.RES, "cross_study.csv"), index=False)
 print(res.round(2).to_string(index=False))
 # covariate shift between studies (standardised mean difference of each feature, 2024 minus 2017)
-sh = pd.DataFrame({"feature": C.FEATURES,
-                   "smd_2024_minus_2017": [(F["2024"][f].mean() - F["2017"][f].mean()) / np.sqrt((F["2024"][f].var() + F["2017"][f].var()) / 2) for f in C.FEATURES],
-                   "mean_2017": [F["2017"][f].mean() for f in C.FEATURES], "mean_2024": [F["2024"][f].mean() for f in C.FEATURES]})
+sh = pd.DataFrame(
+    {
+        "feature": C.FEATURES,
+        "smd_2024_minus_2017": [
+            (F["2024"][f].mean() - F["2017"][f].mean())
+            / np.sqrt((F["2024"][f].var() + F["2017"][f].var()) / 2)
+            for f in C.FEATURES
+        ],
+        "mean_2017": [F["2017"][f].mean() for f in C.FEATURES],
+        "mean_2024": [F["2024"][f].mean() for f in C.FEATURES],
+    }
+)
 sh.to_csv(os.path.join(C.RES, "cross_study_shift.csv"), index=False)
 print(sh.round(2).to_string(index=False))
 # sign consistency of single-feature associations between studies
@@ -77,7 +100,13 @@ for src, dst in PAIRS:
         agree.append(dict(pair=f"{src}->{dst}", feature=f, rho_train=r1, rho_test=r2))
 ag = pd.DataFrame(agree)
 strong = ag[ag.rho_train.abs() >= 0.3]
-print("features with |rho| >= 0.3 in the training study:", len(strong), "| same sign in 2024:", int((np.sign(strong.rho_train) == np.sign(strong.rho_test)).sum()),
-      "| same sign and |rho| >= 0.3 in 2024:", int(((np.sign(strong.rho_train) == np.sign(strong.rho_test)) & (strong.rho_test.abs() >= 0.3)).sum()))
+print(
+    "features with |rho| >= 0.3 in the training study:",
+    len(strong),
+    "| same sign in 2024:",
+    int((np.sign(strong.rho_train) == np.sign(strong.rho_test)).sum()),
+    "| same sign and |rho| >= 0.3 in 2024:",
+    int(((np.sign(strong.rho_train) == np.sign(strong.rho_test)) & (strong.rho_test.abs() >= 0.3)).sum()),
+)
 ag.to_csv(os.path.join(C.RES, "cross_study_feature_sign.csv"), index=False)
 print(strong.round(2).to_string(index=False))

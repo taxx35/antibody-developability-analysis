@@ -4,9 +4,9 @@ Data are fetched by 01_fetch_flab.py and verified against manifests/flab-pinned-
 Chains are numbered by 02_number_chains.py (IMGT, ANARCI).  No clinical status, target or indication information is used or
 available in these tables; only Fv sequences and assay values.
 """
+
 import hashlib
 import json
-import math
 import os
 
 import numpy as np
@@ -57,7 +57,7 @@ ASSAYS = {
 
 
 def verify_checksums():
-    """Fail closed: every file listed in CHECKSUMS.json must exist and match."""
+    """Verify every file against manifests/flab-pinned-sha256.json."""
     exp = json.load(open(os.path.join(ROOT, "manifests", "flab-pinned-sha256.json")))
     for rel, h in exp.items():
         p = os.path.join(FLAB, rel)
@@ -102,8 +102,28 @@ def badness(series, key):
 
 
 # ------------------------------------------------------------------ sequence features
-KD = {"A": 1.8, "R": -4.5, "N": -3.5, "D": -3.5, "C": 2.5, "Q": -3.5, "E": -3.5, "G": -0.4, "H": -3.2, "I": 4.5,
-      "L": 3.8, "K": -3.9, "M": 1.9, "F": 2.8, "P": -1.6, "S": -0.8, "T": -0.7, "W": -0.9, "Y": -1.3, "V": 4.2}
+KD = {
+    "A": 1.8,
+    "R": -4.5,
+    "N": -3.5,
+    "D": -3.5,
+    "C": 2.5,
+    "Q": -3.5,
+    "E": -3.5,
+    "G": -0.4,
+    "H": -3.2,
+    "I": 4.5,
+    "L": 3.8,
+    "K": -3.9,
+    "M": 1.9,
+    "F": 2.8,
+    "P": -1.6,
+    "S": -0.8,
+    "T": -0.7,
+    "W": -0.9,
+    "Y": -1.3,
+    "V": 4.2,
+}
 
 
 def numbered():
@@ -113,6 +133,7 @@ def numbered():
 
 def _protparam():
     from Bio.SeqUtils.ProtParam import ProteinAnalysis
+
     return ProteinAnalysis
 
 
@@ -122,6 +143,7 @@ def two_chain_pi(heavy, light):
     This sequence-only estimate is not an experimental intact-IgG pI.
     """
     from scipy.optimize import brentq
+
     PA = _protparam()
     h, l = PA(heavy), PA(light)
     return brentq(lambda ph: h.charge_at_pH(ph) + l.charge_at_pH(ph), 0, 14)
@@ -138,24 +160,48 @@ def feature_table(wide, num=None):
         cdr_l = l.CDR1 + l.CDR2 + l.CDR3
         cdr = cdr_h + cdr_l
         qh, ql = PA(r.heavy).charge_at_pH(7.4), PA(r.light).charge_at_pH(7.4)
-        f = dict(id=i,
-                 pI_fv=two_chain_pi(r.heavy, r.light),
-                 charge_fv=qh + ql, charge_vh=qh, charge_vl=ql, charge_product=qh * ql,
-                 cdr_charge=sum(c in "KR" for c in cdr) - sum(c in "DE" for c in cdr),
-                 cdr_hydro=np.mean([KD[c] for c in cdr]),
-                 cdr_arom=np.mean([c in "FWY" for c in cdr]),
-                 cdr_len=len(cdr), cdr3h_len=len(h.CDR3),
-                 cdr3h_hydro=np.mean([KD[c] for c in h.CDR3]),
-                 cdr3h_charge=sum(c in "KR" for c in h.CDR3) - sum(c in "DE" for c in h.CDR3),
-                 n_trp_cdr=cdr.count("W"), n_arg_cdr=cdr.count("R"),
-                 lambda_light=float(l.chain == "L"),
-                 vh_gene=h.v_gene, vl_gene=l.v_gene, cdr_string="|".join([h.CDR1, h.CDR2, h.CDR3, l.CDR1, l.CDR2, l.CDR3]))
+        f = dict(
+            id=i,
+            pI_fv=two_chain_pi(r.heavy, r.light),
+            charge_fv=qh + ql,
+            charge_vh=qh,
+            charge_vl=ql,
+            charge_product=qh * ql,
+            cdr_charge=sum(c in "KR" for c in cdr) - sum(c in "DE" for c in cdr),
+            cdr_hydro=np.mean([KD[c] for c in cdr]),
+            cdr_arom=np.mean([c in "FWY" for c in cdr]),
+            cdr_len=len(cdr),
+            cdr3h_len=len(h.CDR3),
+            cdr3h_hydro=np.mean([KD[c] for c in h.CDR3]),
+            cdr3h_charge=sum(c in "KR" for c in h.CDR3) - sum(c in "DE" for c in h.CDR3),
+            n_trp_cdr=cdr.count("W"),
+            n_arg_cdr=cdr.count("R"),
+            lambda_light=float(l.chain == "L"),
+            vh_gene=h.v_gene,
+            vl_gene=l.v_gene,
+            cdr_string="|".join([h.CDR1, h.CDR2, h.CDR3, l.CDR1, l.CDR2, l.CDR3]),
+        )
         rows.append(f)
     return pd.DataFrame(rows).set_index("id")
 
 
-FEATURES = ["pI_fv", "charge_fv", "charge_vh", "charge_vl", "charge_product", "cdr_charge", "cdr_hydro", "cdr_arom", "cdr_len",
-            "cdr3h_len", "cdr3h_hydro", "cdr3h_charge", "n_trp_cdr", "n_arg_cdr", "lambda_light"]
+FEATURES = [
+    "pI_fv",
+    "charge_fv",
+    "charge_vh",
+    "charge_vl",
+    "charge_product",
+    "cdr_charge",
+    "cdr_hydro",
+    "cdr_arom",
+    "cdr_len",
+    "cdr3h_len",
+    "cdr3h_hydro",
+    "cdr3h_charge",
+    "n_trp_cdr",
+    "n_arg_cdr",
+    "lambda_light",
+]
 
 
 # ------------------------------------------------------------------ statistics
@@ -165,7 +211,8 @@ def spearman(a, b):
     if ok.sum() < 4 or np.ptp(a[ok]) == 0 or np.ptp(b[ok]) == 0:
         return np.nan
     x, y = stats.rankdata(a[ok]), stats.rankdata(b[ok])
-    x -= x.mean(); y -= y.mean()
+    x -= x.mean()
+    y -= y.mean()
     return float((x @ y) / np.sqrt((x @ x) * (y @ y)))
 
 
@@ -180,11 +227,12 @@ def boot_ci(fn, n, B=2000, seed=0, alpha=0.05):
 def identity(a, b):
     """Global-alignment identity of two strings = matches / max(len), BLOSUM62-free (match 1, mismatch 0, gap -1)."""
     from Bio import Align
+
     al = Align.PairwiseAligner()
     al.mode = "global"
     al.match_score, al.mismatch_score, al.open_gap_score, al.extend_gap_score = 1, 0, -1, -1
     aln = al.align(a, b)[0]
-    ident = 0                                                       # identities counted over the aligned blocks
+    ident = 0  # identities counted over the aligned blocks
     for (a0, a1), (b0, b1) in zip(*aln.aligned):
         ident += sum(x == y for x, y in zip(a[a0:a1], b[b0:b1]))
     return ident / max(len(a), len(b))
@@ -195,6 +243,7 @@ def cdr_clusters(cdr_strings, min_identity):
     The cut constrains cluster-average linkage, not every train/test pair."""
     from scipy.cluster.hierarchy import fcluster, linkage
     from scipy.spatial.distance import squareform
+
     n = len(cdr_strings)
     dist = np.zeros((n, n))
     for i in range(n):
@@ -223,6 +272,7 @@ def random_folds(n, k, rng):
     rng.shuffle(f)
     return f
 
+
 def nearest_train_similarity(distance, folds):
     """For each held-out row, maximum identity to any training row in its fold."""
     distance = np.asarray(distance)
@@ -236,6 +286,11 @@ def grouped_boot_ci(fn, groups, B=1000, seed=0):
     unique = np.unique(groups)
     blocks = {g: np.flatnonzero(groups == g) for g in unique}
     rng = np.random.default_rng(seed)
-    v = np.array([fn(np.concatenate([blocks[g] for g in rng.choice(unique, len(unique), replace=True)])) for _ in range(B)])
+    v = np.array(
+        [
+            fn(np.concatenate([blocks[g] for g in rng.choice(unique, len(unique), replace=True)]))
+            for _ in range(B)
+        ]
+    )
     v = v[np.isfinite(v)]
-    return tuple(np.quantile(v, [.025, .975])) if len(v) else (np.nan, np.nan)
+    return tuple(np.quantile(v, [0.025, 0.975])) if len(v) else (np.nan, np.nan)

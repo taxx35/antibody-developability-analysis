@@ -1,7 +1,7 @@
 """Relationships between developability assays in the Jain clinical-stage panel (2017, n = 137; 2023 assays on 131 shared antibodies).
 
-Questions: which assays measure the same thing, how many independent axes there are, how much one assay is predictable from the
-others, whether 'worst-decile' flags agree across assays and across flag thresholds.  Assay values are oriented so that larger =
+Estimate assay correlations, effective dimensionality, within-panel cross-validated rank predictability, and
+concordance of threshold-based flags.  Assay values are oriented so that larger =
 less favourable using the direction stated in FLAb's README (DNP in 2023 has none and is excluded from flag analyses).
 Writes results/assay_relationships.json and CSV tables.  Nothing here uses sequence or clinical status.
 """

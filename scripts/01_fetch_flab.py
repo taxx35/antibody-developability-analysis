@@ -76,7 +76,7 @@ def main(record):
     if record and os.path.exists(CHECKSUMS):
         sys.exit("Existing pinned manifest must not be overwritten")
     if not record and set(expected) != set(FILES):
-        sys.exit("CHECKSUMS.json does not match the file list; refusing to continue (run with --record only on purpose)")
+        sys.exit("flab-pinned-sha256.json does not match the file list; refusing to continue (run with --record only on purpose)")
     out = {}
     for rel in FILES:
         path = os.path.join(DATA, rel)
