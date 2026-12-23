@@ -1,5 +1,9 @@
 # Sequence descriptors and experimental antibody developability
 
+[![Tests](https://github.com/taxx35/antibody-developability-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/taxx35/antibody-developability-analysis/actions/workflows/tests.yml) [![15 passed](https://img.shields.io/badge/CI%20tests-15%20passed-brightgreen)](https://github.com/taxx35/antibody-developability-analysis/actions/runs/48500769575) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
+[Research example report](examples/research-report.md) · [Printable HTML report](examples/research-report.html)
+
 An analysis of experimental antibody developability across the Jain clinical-stage panels (2017, 2023) and a separately characterised panel of 43 IgGs (2024). The study examines assay relationships, evaluates physicochemical sequence descriptors across 23 endpoints and assesses cross-study transfer.
 
 | Analysis | Principal finding |
@@ -54,6 +58,10 @@ python -m venv .venv
 ```
 
 [Full reproduction](REPRODUCTION.md) includes source acquisition and the separate [numbering environment](NUMBERING.md). [Data sources](DATA_SOURCES.md) describes the original measurements.
+
+## Reuse boundary
+
+The retrospective analyses use published assay panels subject to source-specific terms. This research summary does not establish commercial rights to the source measurements. Any paid assessment must use separately approved data or synthetic examples.
 
 ## Licence
 
