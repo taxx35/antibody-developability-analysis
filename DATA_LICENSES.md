@@ -7,3 +7,7 @@
 | Original analysis and documentation | [MIT](LICENSE) | Code, tests, statistics and figures |
 
 Antibody sequences, individual measurements and numbered-chain tables are acquired or generated locally. Consult the source-specific terms before redistributing them. [DATA_SOURCES.md](DATA_SOURCES.md) lists the pinned sources; [Creative Commons FAQ](https://creativecommons.org/faq/) summarises database and non-commercial licence conditions.
+
+## Future dataset assessment: GDPa1
+
+The [GDPa1 dataset card](https://huggingface.co/datasets/ginkgo-datapoints/GDPa1) describes 246 antibodies and ten assays; access to its files requires accepting the repository conditions. Its [dataset-specific licence](https://huggingface.co/datasets/ginkgo-datapoints/GDPa1/blob/main/LICENSE.md) permits commercial use subject to restrictions on selling, transferring or licensing the dataset or its information. Consequently it is not an unrestricted commercial benchmark source. No GDPa1 records are redistributed here. Review the applicable terms and obtain any needed permissions before using the dataset for paid evaluation packages or distributing derived case data.
